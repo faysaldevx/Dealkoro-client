@@ -49,6 +49,15 @@ export default function SalesPage() {
                 title="Mark as shipped?" description="The buyer is notified that the item is on its way." confirmLabel="Yes, it is shipped"
                 onConfirm={() => run(o._id, () => api.patch(`/orders/${o._id}/ship`), reload)}
               />
+            ) : o.status === "shipped" ? (
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <StatusBadge status={o.status} />
+                <ConfirmDialog
+                  destructive={false} trigger={<Button size="sm" variant="outline">Mark as delivered</Button>}
+                  title="Was the item delivered?" description="Confirm only once the buyer has the item. The buyer is notified." confirmLabel="Yes, it was delivered"
+                  onConfirm={() => run(o._id, () => api.patch(`/orders/${o._id}/sale-delivered`), reload)}
+                />
+              </div>
             ) : <StatusBadge status={o.status} />,
           },
         ]}
