@@ -18,6 +18,7 @@ type Analytics = {
   listingTrend: { month: string; count: number }[];
   orderTrend: { month: string; count: number; revenue: number }[];
   popularCategories: { _id: string; name: string; listings: number; views: number; sold: number }[];
+  topSellers: { _id: string; name: string; businessName?: string; listings: number; orders: number; revenue: number }[];
   approvalTrend: { month: string; approved: number; pending: number; rejected: number }[];
 };
 
@@ -55,7 +56,10 @@ export default function AdminDashboard() {
           />
         </Panel>
         <Panel title="Popular categories" action={<Link href="/dashboard/admin/categories" className="font-semibold text-leaf hover:underline">Manage</Link>}>
-          <BarList rows={data.popularCategories.map((c) => ({ key: c._id, label: c.name, value: c.views, note: `${c.views} views, ${c.listings} listed, ${c.sold} sold` }))} />
+          <BarList rows={data.popularCategories.map((c) => ({ key: c._id, label: c.name, value: c.listings, note: `${c.listings} listed, ${c.sold} sold, ${c.views} views` }))} />
+        </Panel>
+        <Panel title="Top sellers" action={<Link href="/dashboard/admin/sellers" className="font-semibold text-leaf hover:underline">All sellers</Link>}>
+          <BarList rows={data.topSellers.map((s) => ({ key: s._id, label: s.businessName || s.name, value: s.revenue, note: `${taka(s.revenue)}, ${s.orders} orders, ${s.listings} listings` }))} />
         </Panel>
         <Panel title="Listings by status">
           <BarList rows={data.listingStatus.map((s) => ({ key: s.status, label: <StatusBadge status={s.status} />, value: s.count }))} />

@@ -12,6 +12,7 @@ export type AdminUser = Omit<Profile, "wishlist"> & { isBanned?: boolean };
 type Details = AdminUser & {
   stats: Record<"listings" | "purchases" | "spent" | "sales" | "revenue", number>;
   recentListings: { _id: string; title: string; price: number; status: ListingStatus }[];
+  recentOrders: { _id: string; listingSnapshot: { title: string }; amount: number; status: OrderStatus }[];
   recentSales: { _id: string; listingSnapshot: { title: string }; amount: number; status: OrderStatus }[];
 };
 
@@ -40,7 +41,8 @@ export function UserDetailsDialog({ userId, onClose }: { userId: string | null; 
             ].map(([label, value]) => <div key={label}><dt className="text-sm text-muted">{label}</dt><dd className="font-semibold break-words">{value}</dd></div>)}
           </dl>
           {data.businessDescription && <p className="text-muted">{data.businessDescription}</p>}
-          {([["Latest listings", data.recentListings.map((l) => ({ id: l._id, title: l.title, amount: l.price, status: l.status }))],
+          {([["Latest orders", data.recentOrders.map((o) => ({ id: o._id, title: o.listingSnapshot.title, amount: o.amount, status: o.status }))],
+             ["Latest listings", data.recentListings.map((l) => ({ id: l._id, title: l.title, amount: l.price, status: l.status }))],
              ["Latest sales", data.recentSales.map((s) => ({ id: s._id, title: s.listingSnapshot.title, amount: s.amount, status: s.status }))]] as const).map(([title, rows]) => rows.length > 0 && (
             <section key={title}>
               <h3 className="font-semibold">{title}</h3>
