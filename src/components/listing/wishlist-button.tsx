@@ -16,8 +16,8 @@ export function WishlistButton({ listingId, className, withLabel }: { listingId:
       aria-pressed={isSaved}
       onClick={() => toggle(listingId)}
       className={cn(
-        "grid place-items-center bg-white hover:text-brick",
-        withLabel ? "h-11 grid-flow-col gap-2 rounded-lg border border-line px-5 font-semibold" : "size-10 rounded-full shadow-card",
+        "bg-white hover:text-brick",
+        withLabel ? "flex h-11 items-center justify-center gap-2 rounded-lg border border-line px-5 font-semibold" : "grid size-10 place-items-center rounded-full shadow-card",
         className,
       )}
     >
