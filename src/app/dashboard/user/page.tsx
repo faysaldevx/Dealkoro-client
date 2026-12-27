@@ -29,7 +29,7 @@ export default function BuyerDashboard() {
           { label: "Recent reviews", value: data.recentReviews.length, href: "/dashboard/user/reviews" },
         ]}
       />
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
         {data.recentOrders.length ? (
           <Panel title="Recent orders" action={<Link href="/dashboard/user/orders" className="font-semibold text-leaf hover:underline">See all</Link>}>
             <RecentOrders orders={data.recentOrders} hrefFor={(id) => `/dashboard/user/orders/${id}`} />

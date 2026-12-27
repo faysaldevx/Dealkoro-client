@@ -27,11 +27,11 @@ export function DataTable<T extends { _id: string }>({ rows, meta, loading, erro
           </thead>
           <tbody className="divide-y divide-line max-md:block">
             {rows.map((row) => (
-              <tr key={row._id} className="max-md:grid max-md:gap-2 max-md:p-4">
+              <tr key={row._id} className="max-md:grid max-md:grid-cols-1 max-md:gap-2 max-md:p-4">
                 {columns.map((c) => (
                   <td key={c.header} className={cn("align-middle max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 md:px-4 md:py-3", c.className)}>
                     <span className="shrink-0 text-sm text-muted md:hidden" aria-hidden>{c.header}</span>
-                    <div className="min-w-0">{c.cell(row)}</div>
+                    <div className="min-w-0 max-md:text-right">{c.cell(row)}</div>
                   </td>
                 ))}
               </tr>

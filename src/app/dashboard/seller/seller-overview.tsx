@@ -43,7 +43,7 @@ export function SellerOverview() {
           { label: "Sold", value: totals.soldListings, href: "/dashboard/seller/listings?status=sold" },
         ]}
       />
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         <Panel title="Revenue per month"><MonthlyChart data={data.salesTrend} series={[{ key: "revenue", label: "Revenue" }]} money /></Panel>
         <Panel title="Orders per month"><MonthlyChart data={data.salesTrend} series={[{ key: "count", label: "Orders" }]} /></Panel>
         <Panel title="Recent orders" className="lg:col-span-2">

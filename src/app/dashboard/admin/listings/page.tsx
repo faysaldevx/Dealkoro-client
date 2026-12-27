@@ -45,7 +45,7 @@ export default function AdminListingsPage() {
           {
             header: "Actions", className: "md:text-right",
             cell: (l) => l.status === "sold" ? <span className="text-sm text-muted">Completed</span> : (
-              <div className="flex flex-wrap justify-end gap-2">
+              <div className="flex justify-end gap-2 max-md:flex-wrap">
                 {["pending", "rejected"].includes(l.status) && <Button size="sm" loading={busy === l._id} onClick={() => moderate(l._id, "approved")}>Approve</Button>}
                 {["approved", "active"].includes(l.status) && (
                   <Button

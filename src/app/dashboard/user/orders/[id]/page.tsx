@@ -42,7 +42,7 @@ export default function OrderDetailPage() {
   return (
     <>
       <PageTitle title={`Order ${shortId(order._id)}`} text={`Placed ${formatDate(order.createdAt)}`} action={<Link href="/dashboard/user/orders" className="font-semibold text-leaf hover:underline">All orders</Link>} />
-      <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="grid gap-6">
           <Panel title="Item">
             <div className="flex flex-wrap gap-4">

@@ -44,7 +44,7 @@ export default function AdminDashboard() {
           { label: "Refund requests", value: totals.refundRequests, href: "/dashboard/admin/orders?refund=requested", alert: true },
         ]}
       />
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         <Panel title="Revenue per month"><MonthlyChart data={data.orderTrend} series={[{ key: "revenue", label: "Revenue" }]} money /></Panel>
         <Panel title="Orders per month"><MonthlyChart data={data.orderTrend} series={[{ key: "count", label: "Orders" }]} /></Panel>
         <Panel title="New listings per month"><MonthlyChart data={data.listingTrend} series={[{ key: "count", label: "Listings" }]} /></Panel>

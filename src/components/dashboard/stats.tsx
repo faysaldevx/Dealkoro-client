@@ -20,7 +20,7 @@ export function Stats({ lead, items }: { lead: Stat; items: Stat[] }) {
         <dd className="font-display text-4xl font-extrabold">{lead.value}</dd>
       </div>
       <div className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3">
-        {items.map((stat) => <div key={stat.label} className="bg-white px-5 py-4"><Tile stat={stat} /></div>)}
+        {items.map((stat) => <div key={stat.label} className="bg-white px-5 py-4 max-sm:last:odd:col-span-2"><Tile stat={stat} /></div>)}
       </div>
     </dl>
   );
