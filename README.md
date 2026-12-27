@@ -4,7 +4,8 @@ The website for **Bechedaw.com**, a community marketplace for buying and selling
 
 | | Link |
 |---|---|
-| Live site | Not deployed yet |
+| Live site | https://dealkoro-client.vercel.app |
+| Live API | https://dealkoro-server.vercel.app |
 | Client repository | https://github.com/faysaldevx/Dealkoro-client |
 | Server repository | https://github.com/faysaldevx/Dealkoro-server |
 
@@ -28,7 +29,7 @@ Buying second-hand through social media groups means unverified sellers, no real
 **Sellers**
 - Apply with business details and an identity document that only admins can open.
 - Create, edit and delete listings with up to 6 photos.
-- See paid orders, mark them shipped, and follow revenue per month.
+- See paid orders, mark them shipped or delivered, and follow revenue per month.
 
 **Admins**
 - Approve sellers and listings, feature listings, and suspend or ban accounts.
