@@ -4,7 +4,7 @@ import { SellerApplicationPanel } from "@/components/dashboard/seller-applicatio
 import { requireUser } from "@/lib/session";
 
 export default async function BecomeSellerDashboardPage() {
-  const user = await requireUser("/dashboard/user/become-a-seller");
+  const user = await requireUser("/dashboard/user/become-seller");
   if (user.role === "seller") redirect("/dashboard/seller");
   return (
     <div className="max-w-2xl">

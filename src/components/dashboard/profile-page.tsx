@@ -45,7 +45,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
   );
 }
 
-export default function ProfilePage() {
+export function ProfilePage() {
   const { data, error, loading, reload } = useApi<Profile>("/auth/me");
   return (
     <>

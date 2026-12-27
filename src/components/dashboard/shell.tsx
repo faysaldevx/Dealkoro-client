@@ -8,7 +8,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Logo } from "@/components/site/logo";
-import { UserMenu, useLogout } from "@/components/site/user-menu";
+import { profilePath, UserMenu, useLogout } from "@/components/site/user-menu";
 import { cn } from "@/lib/cn";
 import type { SessionUser } from "@/lib/types";
 import { NotificationBell } from "./notification-bell";
@@ -16,7 +16,7 @@ import { NotificationBell } from "./notification-bell";
 type NavItem = [label: string, href: string, icon: LucideIcon];
 
 function navFor(user: SessionUser): NavItem[] {
-  const account: NavItem[] = [["Notifications", "/dashboard/notifications", Bell], ["Profile", "/dashboard/profile", Settings]];
+  const account: NavItem[] = [["Notifications", "/dashboard/notifications", Bell], ["Profile", profilePath(user.role), Settings]];
   if (user.role === "admin") {
     return [
       ["Overview", "/dashboard/admin", ChartNoAxesColumn], ["Users", "/dashboard/admin/users", Users],
@@ -39,7 +39,7 @@ function navFor(user: SessionUser): NavItem[] {
   return [
     ["Overview", "/dashboard/user", ChartNoAxesColumn], ["My orders", "/dashboard/user/orders", Package],
     ["Wishlist", "/dashboard/user/wishlist", Heart], ["My reviews", "/dashboard/user/reviews", Star],
-    ["Become a seller", "/dashboard/user/become-a-seller", Store], ...account,
+    ["Become a seller", "/dashboard/user/become-seller", Store], ...account,
   ];
 }
 

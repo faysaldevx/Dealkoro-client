@@ -11,6 +11,7 @@ import { authClient } from "@/lib/auth-client";
 import type { SessionUser } from "@/lib/types";
 
 export const dashboardPath = (role: SessionUser["role"]) => `/dashboard/${role}`;
+export const profilePath = (role: SessionUser["role"]) => `/dashboard/${role}/profile`;
 
 export function useLogout() {
   const router = useRouter();
@@ -35,7 +36,7 @@ export function UserMenu({ user }: { user: SessionUser }) {
       label: "My orders", icon: Package, show: user.role !== "admin",
     },
     { href: "/dashboard/user/wishlist", label: "Wishlist", icon: Heart, show: user.role !== "admin" },
-    { href: "/dashboard/profile", label: "Profile settings", icon: Settings, show: true },
+    { href: profilePath(user.role), label: "Profile settings", icon: Settings, show: true },
   ].filter((l) => l.show);
 
   return (
