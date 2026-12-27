@@ -22,7 +22,10 @@ const LINKS = [
 
 export function Navbar({ user }: { user: SessionUser | null }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  // Remembers the page it was opened on, so any navigation closes the menu.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (next: boolean) => setOpenOn(next ? pathname : null);
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
