@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     ],
   },
   turbopack: {
+    // A stray lockfile in a parent folder must not change the project root.
+    root: import.meta.dirname,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
