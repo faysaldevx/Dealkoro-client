@@ -64,10 +64,12 @@ export default async function ListingPage({ params }: Props) {
           <> / <Link href={`/listings?category=${listing.categoryId._id}`} className="hover:text-leaf">{listing.categoryId.name}</Link></>
         )}
       </nav>
-      <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-        <div>
-          <Gallery images={listing.images} title={listing.title} />
-          <section className="mt-8">
+      {/* On phones the price and Buy button come right after the photos. */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.5fr_1fr] lg:grid-rows-[auto_1fr]">
+        <div className="min-w-0"><Gallery images={listing.images} title={listing.title} /></div>
+
+        <div className="min-w-0 max-lg:order-last">
+          <section>
             <h2 className="text-2xl font-bold">Description</h2>
             <p className="mt-2 max-w-prose text-lg wrap-anywhere whitespace-pre-line">{listing.description}</p>
           </section>
@@ -92,7 +94,7 @@ export default async function ListingPage({ params }: Props) {
           </section>
         </div>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside className="min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
           <div className="rounded-card bg-white p-6 shadow-card">
             {(!isLive || isOwner) && <div className="mb-3"><StatusBadge status={listing.status} /></div>}
             <h1 className="text-3xl leading-tight font-bold">{listing.title}</h1>
