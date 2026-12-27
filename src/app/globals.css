@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #12241d;
+  --color-muted: #55665d;
+  --color-line: #d9e1db;
+  --color-paper: #f4f7f4;
+  --color-leaf: #0a6a4a;
+  --color-leaf-dark: #074f37;
+  --color-leaf-tint: #e2f0e9;
+  --color-marigold: #ffb81c;
+  --color-marigold-tint: #fff2d1;
+  --color-brick: #b93a26;
+  --color-brick-tint: #fbe8e4;
+  --color-sky: #1f5f9e;
+  --color-sky-tint: #e4eef8;
+
+  --font-sans: var(--font-hind), "Hind Siliguri", sans-serif;
+  --font-display: var(--font-anek), "Anek Bangla", sans-serif;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(18 36 29 / 0.06), 0 6px 20px -8px rgb(18 36 29 / 0.14);
+  --shadow-pop: 0 12px 40px -8px rgb(18 36 29 / 0.28);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-leaf);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The price tag: a pointed end with a punched hole, like the paper tags in a market stall. */
+@utility price-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem 0.2rem 1.6rem;
+  background: var(--color-marigold);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  clip-path: polygon(0.75rem 0, 100% 0, 100% 100%, 0.75rem 100%, 0 50%);
+  background-image: radial-gradient(circle at 1rem 50%, var(--color-ink) 0.16rem, transparent 0.18rem);
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
