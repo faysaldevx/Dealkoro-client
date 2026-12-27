@@ -15,7 +15,7 @@ import { Stars } from "@/components/ui/stars";
 import { ApiError } from "@/lib/api";
 import { CONDITIONS, conditionLabel, formatDate, taka } from "@/lib/format";
 import { serverGet, tryGet } from "@/lib/server-api";
-import { getServerToken, getSessionUser } from "@/lib/session";
+import { getServerToken, getOptionalUser } from "@/lib/session";
 import type { Listing, ListingDetail, Review } from "@/lib/types";
 
 const getListing = cache(async (id: string) => {
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ListingPage({ params }: Props) {
   const { id } = await params;
-  const [listing, user] = await Promise.all([getListing(id), getSessionUser().catch(() => null)]);
+  const [listing, user] = await Promise.all([getListing(id), getOptionalUser()]);
   if (!listing) notFound();
 
   const seller = listing.sellerId;

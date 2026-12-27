@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthCard } from "@/components/site/auth-card";
 import { safeNext } from "@/lib/safe-next";
-import { getSessionUser } from "@/lib/session";
+import { getOptionalUser } from "@/lib/session";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Log in" };
@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Log in" };
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const { next, error } = await searchParams;
   const target = safeNext(next);
-  const user = await getSessionUser().catch(() => null);
+  const user = await getOptionalUser();
   if (user && !user.isBanned) redirect(target);
   return (
     <AuthCard title="Welcome back" text="Log in to buy, sell and follow your orders.">

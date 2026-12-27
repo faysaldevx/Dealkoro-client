@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SellerApplicationPanel } from "@/components/dashboard/seller-application";
 import { PageHeader } from "@/components/site/section";
 import { ButtonLink } from "@/components/ui/button";
-import { getSessionUser } from "@/lib/session";
+import { getOptionalUser } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Become a seller" };
 
@@ -14,7 +14,7 @@ const STEPS = [
 ];
 
 export default async function BecomeSellerPage() {
-  const user = await getSessionUser().catch(() => null);
+  const user = await getOptionalUser();
   const isApproved = user?.role === "seller" && user.sellerStatus === "approved";
   return (
     <>

@@ -2,11 +2,10 @@ import { Assistant } from "@/components/assistant/assistant";
 import { WishlistProvider } from "@/components/listing/wishlist-provider";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
-import { getSessionUser } from "@/lib/session";
+import { getOptionalUser } from "@/lib/session";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  // Public pages stay up even if the session lookup fails.
-  const user = await getSessionUser().catch(() => null);
+  const user = await getOptionalUser();
   return (
     <WishlistProvider user={user}>
       <Navbar user={user} />

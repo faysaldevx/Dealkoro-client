@@ -1,6 +1,6 @@
 import "server-only";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { cache } from "react";
 import { auth } from "./auth";
 import type { Role, SellerStatus, SessionUser } from "./types";
@@ -20,6 +20,14 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
     isBanned: Boolean(isBanned),
   };
 });
+
+// For public pages, which must stay up even when the session lookup fails.
+export const getOptionalUser = () =>
+  getSessionUser().catch((err) => {
+    unstable_rethrow(err);
+    console.error("Session lookup failed:", err?.message);
+    return null;
+  });
 
 export const getServerToken = cache(async (): Promise<string | null> => {
   if (!(await getSessionUser())) return null;
