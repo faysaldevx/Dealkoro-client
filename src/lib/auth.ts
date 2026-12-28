@@ -3,17 +3,16 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
-import { MongoClient } from "mongodb";
+import { mongo } from "./db";
 import { passwordProblem } from "./password";
 
-const client = new MongoClient(process.env.MONGODB_URI!);
-const db = client.db(process.env.DB_NAME);
+const db = mongo.db(process.env.DB_NAME);
 const baseURL = process.env.BETTER_AUTH_URL?.trim().replace(/\/+$/, "");
 const google = process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET;
 
 export const auth = betterAuth({
   baseURL,
-  database: mongodbAdapter(db, { client }),
+  database: mongodbAdapter(db, { client: mongo }),
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
   user: {
     modelName: "users",

@@ -3,11 +3,14 @@ import { headers } from "next/headers";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { cache } from "react";
 import { auth } from "./auth";
+import { connectDb } from "./db";
 import type { Role, SellerStatus, SessionUser } from "./types";
 
 // Skips the cookie cache, so an approval or a ban shows up on the next page load.
 export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
-  const session = await auth.api.getSession({ headers: await headers(), query: { disableCookieCache: true } });
+  const requestHeaders = await headers();
+  await connectDb();
+  const session = await auth.api.getSession({ headers: requestHeaders, query: { disableCookieCache: true } });
   if (!session) return null;
   const { id, name, email, image, role, sellerStatus, isBanned } = session.user;
   return {
